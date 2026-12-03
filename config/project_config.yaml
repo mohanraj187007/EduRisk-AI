@@ -1,0 +1,84 @@
+# ==============================================================================
+# ML Problem Framing & Responsible Data Card Configuration
+# Project: Student Exam Risk Prediction System
+# ==============================================================================
+
+project:
+  name: "student-exam-risk-prediction"
+  version: "1.0.0"
+  random_seed: 42
+  environment: "development"
+
+# Circuit breaker / Safety Fallback
+governance:
+  # When ml_enabled is false, the system automatically falls back to rule-based baseline
+  ml_enabled: true
+  enforce_abstention: true
+  max_allowed_missing_features: 2
+  human_review_lower_threshold: 0.40
+  human_review_upper_threshold: 0.60
+  # Decision threshold for classifying student as at-risk (default 0.50)
+  classification_threshold: 0.50
+
+# Data specification & paths
+data:
+  raw_csv_path: "data/sample_students.csv"
+  reports_dir: "reports"
+  test_size: 0.20
+  target_column: "exam_outcome"
+  id_column: "student_id"
+  # Features allowed into model training (Strictly no ID, no post-cutoff outcomes)
+  feature_columns:
+    - "attendance_percentage"
+    - "previous_exam_score"
+    - "assignment_completion_percentage"
+    - "study_hours_per_week"
+    - "support_sessions_attended"
+
+# Permissible validation ranges
+validation_rules:
+  attendance_percentage:
+    min: 0.0
+    max: 100.0
+    critical: true
+  previous_exam_score:
+    min: 0.0
+    max: 100.0
+    critical: true
+  assignment_completion_percentage:
+    min: 0.0
+    max: 100.0
+    critical: false
+  study_hours_per_week:
+    min: 0.0
+    max: 60.0
+    critical: false
+  support_sessions_attended:
+    min: 0
+    max: 25
+    critical: false
+
+# Transparent Non-ML Baseline Rules
+# A student is flagged as needing support if EITHER:
+# 1. Attendance is below attendance_threshold OR
+# 2. Previous exam score is below previous_exam_score_threshold
+baseline_rules:
+  attendance_threshold: 75.0
+  previous_exam_score_threshold: 60.0
+
+# Machine Learning Pipeline Configuration
+model:
+  algorithm: "LogisticRegression"
+  penalty: "l2"
+  C: 1.0
+  solver: "lbfgs"
+  max_iter: 1000
+  imputer_strategy: "median"
+  scaler: "StandardScaler"
+
+# Asymmetric Error Cost Weights (for decision trade-off analysis)
+# False Negative: Student who needs academic support is missed (leads to failure/dropout)
+# False Positive: Student who is on-track is flagged (uses advisor slot, potential stigma)
+costs:
+  cost_false_negative: 5.0
+  cost_false_positive: 1.0

@@ -1,0 +1,140 @@
+{
+  "test_sample_count": 160,
+  "at_risk_positive_cases": 47,
+  "prevalence_rate": 0.2938,
+  "cost_weights": {
+    "cost_false_negative": 5.0,
+    "cost_false_positive": 1.0
+  },
+  "models": {
+    "dummy_classifier": {
+      "name": "Zero-Information Baseline (Majority Class)",
+      "metrics": {
+        "accuracy": 0.7063,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "fpr": 0.0,
+        "fnr": 1.0,
+        "confusion_matrix": {
+          "true_negative": 113,
+          "false_positive": 0,
+          "false_negative": 47,
+          "true_positive": 0
+        },
+        "total_cost": 235.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "brier_score": null
+      }
+    },
+    "rule_based_baseline": {
+      "name": "Non-ML Heuristic Baseline (Attendance < 75% | Exam < 60%)",
+      "metrics": {
+        "accuracy": 0.7,
+        "precision": 0.4941,
+        "recall": 0.8936,
+        "f1_score": 0.6364,
+        "fpr": 0.3805,
+        "fnr": 0.1064,
+        "confusion_matrix": {
+          "true_negative": 70,
+          "false_positive": 43,
+          "false_negative": 5,
+          "true_positive": 42
+        },
+        "total_cost": 68.0,
+        "roc_auc": null,
+        "pr_auc": null,
+        "brier_score": null
+      }
+    },
+    "logistic_regression": {
+      "name": "Scikit-Learn Logistic Regression Pipeline",
+      "classification_threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.8688,
+        "precision": 0.8095,
+        "recall": 0.7234,
+        "f1_score": 0.764,
+        "fpr": 0.0708,
+        "fnr": 0.2766,
+        "confusion_matrix": {
+          "true_negative": 105,
+          "false_positive": 8,
+          "false_negative": 13,
+          "true_positive": 34
+        },
+        "total_cost": 73.0,
+        "roc_auc": 0.9111,
+        "pr_auc": 0.837,
+        "brier_score": 0.1012
+      }
+    }
+  },
+  "threshold_sensitivity_analysis": [
+    {
+      "threshold": 0.2,
+      "precision": 0.5455,
+      "recall": 0.8936,
+      "f1_score": 0.6774,
+      "false_positives": 35,
+      "false_negatives": 5,
+      "total_cost": 60.0
+    },
+    {
+      "threshold": 0.3,
+      "precision": 0.6308,
+      "recall": 0.8723,
+      "f1_score": 0.7321,
+      "false_positives": 24,
+      "false_negatives": 6,
+      "total_cost": 54.0
+    },
+    {
+      "threshold": 0.4,
+      "precision": 0.717,
+      "recall": 0.8085,
+      "f1_score": 0.76,
+      "false_positives": 15,
+      "false_negatives": 9,
+      "total_cost": 60.0
+    },
+    {
+      "threshold": 0.5,
+      "precision": 0.8095,
+      "recall": 0.7234,
+      "f1_score": 0.764,
+      "false_positives": 8,
+      "false_negatives": 13,
+      "total_cost": 73.0
+    },
+    {
+      "threshold": 0.6,
+      "precision": 0.8919,
+      "recall": 0.7021,
+      "f1_score": 0.7857,
+      "false_positives": 4,
+      "false_negatives": 14,
+      "total_cost": 74.0
+    },
+    {
+      "threshold": 0.7,
+      "precision": 0.931,
+      "recall": 0.5745,
+      "f1_score": 0.7105,
+      "false_positives": 2,
+      "false_negatives": 20,
+      "total_cost": 102.0
+    },
+    {
+      "threshold": 0.8,
+      "precision": 0.9524,
+      "recall": 0.4255,
+      "f1_score": 0.5882,
+      "false_positives": 1,
+      "false_negatives": 27,
+      "total_cost": 136.0
+    }
+  ]
+}
