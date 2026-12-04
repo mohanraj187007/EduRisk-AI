@@ -1,0 +1,338 @@
+{
+  "n_rows": 1000,
+  "n_total_columns": 21,
+  "n_features": 20,
+  "numeric_features": [
+    "duration",
+    "credit_amount",
+    "installment_commitment",
+    "residence_since",
+    "age",
+    "existing_credits",
+    "num_dependents"
+  ],
+  "categorical_features": [
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings_status",
+    "employment",
+    "personal_status",
+    "other_parties",
+    "property_magnitude",
+    "other_payment_plans",
+    "housing",
+    "job",
+    "own_telephone",
+    "foreign_worker"
+  ],
+  "target_distribution": {
+    "low_risk_0": 700,
+    "high_risk_1": 300,
+    "prevalence_rate": 0.3
+  },
+  "duplicate_rows": 0,
+  "total_missing_cells": 401,
+  "columns_with_missing_values": 10,
+  "missingness_by_column": [
+    {
+      "column": "checking_status",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "duration",
+      "dtype": "numerical",
+      "missing_count": 38,
+      "missing_pct": 3.8,
+      "non_null_count": 962
+    },
+    {
+      "column": "credit_history",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "purpose",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "credit_amount",
+      "dtype": "numerical",
+      "missing_count": 29,
+      "missing_pct": 2.9,
+      "non_null_count": 971
+    },
+    {
+      "column": "savings_status",
+      "dtype": "categorical",
+      "missing_count": 39,
+      "missing_pct": 3.9,
+      "non_null_count": 961
+    },
+    {
+      "column": "employment",
+      "dtype": "categorical",
+      "missing_count": 34,
+      "missing_pct": 3.4,
+      "non_null_count": 966
+    },
+    {
+      "column": "installment_commitment",
+      "dtype": "numerical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "personal_status",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "other_parties",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "residence_since",
+      "dtype": "numerical",
+      "missing_count": 41,
+      "missing_pct": 4.1,
+      "non_null_count": 959
+    },
+    {
+      "column": "property_magnitude",
+      "dtype": "categorical",
+      "missing_count": 43,
+      "missing_pct": 4.3,
+      "non_null_count": 957
+    },
+    {
+      "column": "age",
+      "dtype": "numerical",
+      "missing_count": 43,
+      "missing_pct": 4.3,
+      "non_null_count": 957
+    },
+    {
+      "column": "other_payment_plans",
+      "dtype": "categorical",
+      "missing_count": 44,
+      "missing_pct": 4.4,
+      "non_null_count": 956
+    },
+    {
+      "column": "housing",
+      "dtype": "categorical",
+      "missing_count": 44,
+      "missing_pct": 4.4,
+      "non_null_count": 956
+    },
+    {
+      "column": "existing_credits",
+      "dtype": "numerical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "job",
+      "dtype": "categorical",
+      "missing_count": 46,
+      "missing_pct": 4.6,
+      "non_null_count": 954
+    },
+    {
+      "column": "num_dependents",
+      "dtype": "numerical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "own_telephone",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "foreign_worker",
+      "dtype": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    },
+    {
+      "column": "default_risk",
+      "dtype": "target",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "non_null_count": 1000
+    }
+  ],
+  "numeric_summary": [
+    {
+      "feature": "duration",
+      "mean": 21.037,
+      "median": 18.0,
+      "std": 12.134,
+      "min": 4.0,
+      "max": 72.0
+    },
+    {
+      "feature": "credit_amount",
+      "mean": 3270.818,
+      "median": 2320.0,
+      "std": 2822.462,
+      "min": 250.0,
+      "max": 18424.0
+    },
+    {
+      "feature": "installment_commitment",
+      "mean": 2.973,
+      "median": 3.0,
+      "std": 1.119,
+      "min": 1.0,
+      "max": 4.0
+    },
+    {
+      "feature": "residence_since",
+      "mean": 2.836,
+      "median": 3.0,
+      "std": 1.105,
+      "min": 1.0,
+      "max": 4.0
+    },
+    {
+      "feature": "age",
+      "mean": 35.619,
+      "median": 33.0,
+      "std": 11.468,
+      "min": 19.0,
+      "max": 75.0
+    },
+    {
+      "feature": "existing_credits",
+      "mean": 1.407,
+      "median": 1.0,
+      "std": 0.578,
+      "min": 1.0,
+      "max": 4.0
+    },
+    {
+      "feature": "num_dependents",
+      "mean": 1.155,
+      "median": 1.0,
+      "std": 0.362,
+      "min": 1.0,
+      "max": 2.0
+    }
+  ],
+  "categorical_summary": [
+    {
+      "feature": "checking_status",
+      "unique_categories": 4,
+      "top_category": "no checking",
+      "top_frequency": 394
+    },
+    {
+      "feature": "credit_history",
+      "unique_categories": 5,
+      "top_category": "existing paid",
+      "top_frequency": 530
+    },
+    {
+      "feature": "purpose",
+      "unique_categories": 10,
+      "top_category": "radio/tv",
+      "top_frequency": 280
+    },
+    {
+      "feature": "savings_status",
+      "unique_categories": 5,
+      "top_category": "<100",
+      "top_frequency": 583
+    },
+    {
+      "feature": "employment",
+      "unique_categories": 5,
+      "top_category": "1<=X<4",
+      "top_frequency": 323
+    },
+    {
+      "feature": "personal_status",
+      "unique_categories": 4,
+      "top_category": "male single",
+      "top_frequency": 548
+    },
+    {
+      "feature": "other_parties",
+      "unique_categories": 3,
+      "top_category": "none",
+      "top_frequency": 907
+    },
+    {
+      "feature": "property_magnitude",
+      "unique_categories": 4,
+      "top_category": "car",
+      "top_frequency": 317
+    },
+    {
+      "feature": "other_payment_plans",
+      "unique_categories": 3,
+      "top_category": "none",
+      "top_frequency": 781
+    },
+    {
+      "feature": "housing",
+      "unique_categories": 3,
+      "top_category": "own",
+      "top_frequency": 681
+    },
+    {
+      "feature": "job",
+      "unique_categories": 4,
+      "top_category": "skilled",
+      "top_frequency": 601
+    },
+    {
+      "feature": "own_telephone",
+      "unique_categories": 2,
+      "top_category": "none",
+      "top_frequency": 596
+    },
+    {
+      "feature": "foreign_worker",
+      "unique_categories": 2,
+      "top_category": "yes",
+      "top_frequency": 963
+    }
+  ],
+  "provenance": {
+    "dataset_name": "Statlog (German Credit Data)",
+    "openml_id": 31,
+    "source_mode": "openml_credit_g",
+    "fetch_error": null,
+    "n_rows": 1000,
+    "n_columns": 21,
+    "target_column": "default_risk",
+    "native_missing_cells": 0,
+    "simulated_mcar_missingness_applied": true,
+    "missingness_rate_configured": 0.04,
+    "total_missing_cells": 401,
+    "cache_path": "data/credit_default_raw.csv"
+  }
+}

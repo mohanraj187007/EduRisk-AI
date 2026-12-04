@@ -1,0 +1,382 @@
+{
+  "project": {
+    "name": "edurisk-ai-task02-feature-engineering",
+    "version": "1.0.0",
+    "random_seed": 42
+  },
+  "provenance": {
+    "dataset_name": "Statlog (German Credit Data)",
+    "openml_id": 31,
+    "source_mode": "openml_credit_g",
+    "fetch_error": null,
+    "n_rows": 1000,
+    "n_columns": 21,
+    "target_column": "default_risk",
+    "native_missing_cells": 0,
+    "simulated_mcar_missingness_applied": true,
+    "missingness_rate_configured": 0.04,
+    "total_missing_cells": 401,
+    "cache_path": "data/credit_default_raw.csv"
+  },
+  "split": {
+    "train_rows": 800,
+    "test_rows": 200,
+    "train_prevalence": 0.3,
+    "test_prevalence": 0.3,
+    "test_size": 0.2
+  },
+  "before_after": {
+    "train_rows": 800,
+    "test_rows": 200,
+    "raw_feature_count": 20,
+    "engineered_feature_count": 25,
+    "transformed_feature_count": 69,
+    "engineered_features_added": [
+      "missing_indicator_count",
+      "credit_per_month",
+      "amount_to_age_ratio",
+      "installment_to_credits",
+      "age_bracket"
+    ],
+    "ohe_encoded_columns_count": 58,
+    "missing_values_before": {
+      "train": 335,
+      "test": 66
+    },
+    "missing_values_after": {
+      "train": 0,
+      "test": 0
+    },
+    "numeric_before_after": [
+      {
+        "feature": "duration",
+        "before_missing": 32,
+        "before_mean": 20.953,
+        "before_std": 11.874,
+        "before_min": 4.0,
+        "before_max": 60.0,
+        "after_missing": 0,
+        "after_mean": -0.0,
+        "after_std": 1.0,
+        "after_min": -1.446,
+        "after_max": 3.364
+      },
+      {
+        "feature": "credit_amount",
+        "before_missing": 24,
+        "before_mean": 3184.201,
+        "before_std": 2662.51,
+        "before_min": 276.0,
+        "before_max": 15945.0,
+        "after_missing": 0,
+        "after_mean": -0.0,
+        "after_std": 1.0,
+        "after_min": -1.098,
+        "after_max": 4.872
+      },
+      {
+        "feature": "installment_commitment",
+        "before_missing": 0,
+        "before_mean": 2.941,
+        "before_std": 1.124,
+        "before_min": 1.0,
+        "before_max": 4.0,
+        "after_missing": 0,
+        "after_mean": -0.0,
+        "after_std": 1.0,
+        "after_min": -1.727,
+        "after_max": 0.942
+      },
+      {
+        "feature": "residence_since",
+        "before_missing": 35,
+        "before_mean": 2.817,
+        "before_std": 1.112,
+        "before_min": 1.0,
+        "before_max": 4.0,
+        "after_missing": 0,
+        "after_mean": -0.0,
+        "after_std": 1.0,
+        "after_min": -1.679,
+        "after_max": 1.081
+      },
+      {
+        "feature": "age",
+        "before_missing": 35,
+        "before_mean": 35.401,
+        "before_std": 11.165,
+        "before_min": 19.0,
+        "before_max": 75.0,
+        "after_missing": 0,
+        "after_mean": -0.0,
+        "after_std": 1.0,
+        "after_min": -1.492,
+        "after_max": 3.635
+      },
+      {
+        "feature": "existing_credits",
+        "before_missing": 0,
+        "before_mean": 1.407,
+        "before_std": 0.567,
+        "before_min": 1.0,
+        "before_max": 4.0,
+        "after_missing": 0,
+        "after_mean": 0.0,
+        "after_std": 1.0,
+        "after_min": -0.719,
+        "after_max": 4.573
+      },
+      {
+        "feature": "num_dependents",
+        "before_missing": 0,
+        "before_mean": 1.16,
+        "before_std": 0.367,
+        "before_min": 1.0,
+        "before_max": 2.0,
+        "after_missing": 0,
+        "after_mean": 0.0,
+        "after_std": 1.0,
+        "after_min": -0.436,
+        "after_max": 2.291
+      }
+    ],
+    "categorical_expansion": [
+      {
+        "feature": "checking_status",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 4,
+        "onehot_columns_created": 4
+      },
+      {
+        "feature": "credit_history",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 5,
+        "onehot_columns_created": 5
+      },
+      {
+        "feature": "purpose",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 10,
+        "onehot_columns_created": 10
+      },
+      {
+        "feature": "savings_status",
+        "raw_missing_train": 28,
+        "unique_categories_learned": 5,
+        "onehot_columns_created": 5
+      },
+      {
+        "feature": "employment",
+        "raw_missing_train": 26,
+        "unique_categories_learned": 5,
+        "onehot_columns_created": 5
+      },
+      {
+        "feature": "personal_status",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 4,
+        "onehot_columns_created": 4
+      },
+      {
+        "feature": "other_parties",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 3,
+        "onehot_columns_created": 3
+      },
+      {
+        "feature": "property_magnitude",
+        "raw_missing_train": 40,
+        "unique_categories_learned": 4,
+        "onehot_columns_created": 4
+      },
+      {
+        "feature": "other_payment_plans",
+        "raw_missing_train": 41,
+        "unique_categories_learned": 3,
+        "onehot_columns_created": 3
+      },
+      {
+        "feature": "housing",
+        "raw_missing_train": 37,
+        "unique_categories_learned": 3,
+        "onehot_columns_created": 3
+      },
+      {
+        "feature": "job",
+        "raw_missing_train": 37,
+        "unique_categories_learned": 4,
+        "onehot_columns_created": 4
+      },
+      {
+        "feature": "own_telephone",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 2,
+        "onehot_columns_created": 2
+      },
+      {
+        "feature": "foreign_worker",
+        "raw_missing_train": 0,
+        "unique_categories_learned": 2,
+        "onehot_columns_created": 2
+      },
+      {
+        "feature": "age_bracket",
+        "raw_missing_train": 35,
+        "unique_categories_learned": 4,
+        "onehot_columns_created": 4
+      }
+    ]
+  },
+  "top_15_features": [
+    {
+      "feature": "credit_per_month",
+      "rf_importance": 0.076027,
+      "mutual_information": 0.027909,
+      "rf_rank": 1,
+      "mi_rank": 7
+    },
+    {
+      "feature": "credit_amount",
+      "rf_importance": 0.071466,
+      "mutual_information": 0.016636,
+      "rf_rank": 2,
+      "mi_rank": 17
+    },
+    {
+      "feature": "amount_to_age_ratio",
+      "rf_importance": 0.069237,
+      "mutual_information": 0.0,
+      "rf_rank": 3,
+      "mi_rank": 44
+    },
+    {
+      "feature": "duration",
+      "rf_importance": 0.058426,
+      "mutual_information": 0.011412,
+      "rf_rank": 4,
+      "mi_rank": 26
+    },
+    {
+      "feature": "age",
+      "rf_importance": 0.054027,
+      "mutual_information": 0.016849,
+      "rf_rank": 5,
+      "mi_rank": 16
+    },
+    {
+      "feature": "checking_status_no checking",
+      "rf_importance": 0.050371,
+      "mutual_information": 0.047157,
+      "rf_rank": 6,
+      "mi_rank": 1
+    },
+    {
+      "feature": "checking_status_<0",
+      "rf_importance": 0.030617,
+      "mutual_information": 0.046039,
+      "rf_rank": 7,
+      "mi_rank": 2
+    },
+    {
+      "feature": "installment_to_credits",
+      "rf_importance": 0.027637,
+      "mutual_information": 0.025129,
+      "rf_rank": 8,
+      "mi_rank": 8
+    },
+    {
+      "feature": "installment_commitment",
+      "rf_importance": 0.023766,
+      "mutual_information": 0.0,
+      "rf_rank": 9,
+      "mi_rank": 44
+    },
+    {
+      "feature": "residence_since",
+      "rf_importance": 0.023172,
+      "mutual_information": 0.016278,
+      "rf_rank": 10,
+      "mi_rank": 18
+    },
+    {
+      "feature": "credit_history_critical/other existing credit",
+      "rf_importance": 0.019584,
+      "mutual_information": 0.012383,
+      "rf_rank": 11,
+      "mi_rank": 24
+    },
+    {
+      "feature": "missing_indicator_count",
+      "rf_importance": 0.018296,
+      "mutual_information": 0.000623,
+      "rf_rank": 12,
+      "mi_rank": 42
+    },
+    {
+      "feature": "savings_status_<100",
+      "rf_importance": 0.017465,
+      "mutual_information": 0.021242,
+      "rf_rank": 13,
+      "mi_rank": 13
+    },
+    {
+      "feature": "checking_status_0<=X<200",
+      "rf_importance": 0.015589,
+      "mutual_information": 0.0,
+      "rf_rank": 14,
+      "mi_rank": 44
+    },
+    {
+      "feature": "other_payment_plans_bank",
+      "rf_importance": 0.014073,
+      "mutual_information": 0.017781,
+      "rf_rank": 15,
+      "mi_rank": 15
+    }
+  ],
+  "model_impact_comparison": {
+    "raw_numeric_baseline_logreg": {
+      "description": "Numeric columns + median imputation only (no scaling, no categoricals, no engineered features)",
+      "feature_count": 7,
+      "metrics": {
+        "accuracy": 0.725,
+        "precision": 0.6316,
+        "recall": 0.2,
+        "f1_score": 0.3038,
+        "roc_auc": 0.6789
+      }
+    },
+    "task02_pipeline_logreg": {
+      "description": "Full Task 02 Pipeline (Domain Features + Imputation + Scaling + OneHot) + LogisticRegression",
+      "feature_count": 69,
+      "metrics": {
+        "accuracy": 0.79,
+        "precision": 0.68,
+        "recall": 0.5667,
+        "f1_score": 0.6182,
+        "roc_auc": 0.8085
+      }
+    },
+    "task02_pipeline_random_forest": {
+      "description": "Full Task 02 Pipeline (Domain Features + Imputation + Scaling + OneHot) + RandomForestClassifier",
+      "feature_count": 69,
+      "metrics": {
+        "accuracy": 0.78,
+        "precision": 0.7222,
+        "recall": 0.4333,
+        "f1_score": 0.5417,
+        "roc_auc": 0.798
+      }
+    }
+  },
+  "artifacts": {
+    "preprocessing_pipeline_joblib": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\artifacts\\preprocessing_pipeline.joblib",
+    "full_model_pipeline_joblib": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\artifacts\\full_model_pipeline.joblib"
+  },
+  "charts": {
+    "missing_values": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\reports\\missing_values.png",
+    "correlation_heatmap": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\reports\\correlation_heatmap.png",
+    "feature_importance": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\reports\\feature_importance.png",
+    "before_after_comparison": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-02-Feature-Engineering\\reports\\before_after_comparison.png"
+  }
+}

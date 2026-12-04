@@ -1,0 +1,70 @@
+feature,rf_importance,mutual_information,rf_rank,mi_rank
+credit_per_month,0.076027,0.027909,1,7
+credit_amount,0.071466,0.016636,2,17
+amount_to_age_ratio,0.069237,0.0,3,44
+duration,0.058426,0.011412,4,26
+age,0.054027,0.016849,5,16
+checking_status_no checking,0.050371,0.047157,6,1
+checking_status_<0,0.030617,0.046039,7,2
+installment_to_credits,0.027637,0.025129,8,8
+installment_commitment,0.023766,0.0,9,44
+residence_since,0.023172,0.016278,10,18
+credit_history_critical/other existing credit,0.019584,0.012383,11,24
+missing_indicator_count,0.018296,0.000623,12,42
+savings_status_<100,0.017465,0.021242,13,13
+checking_status_0<=X<200,0.015589,0.0,14,44
+other_payment_plans_bank,0.014073,0.017781,15,15
+other_payment_plans_none,0.013975,0.008009,16,33
+employment_<1,0.013944,0.013604,17,23
+property_magnitude_real estate,0.012721,0.001643,18,41
+existing_credits,0.012459,0.0,19,44
+purpose_new car,0.012382,0.006288,20,37
+personal_status_male single,0.01219,0.011682,21,25
+personal_status_female div/dep/mar,0.011762,0.021533,22,12
+housing_own,0.011347,0.031118,23,5
+property_magnitude_no known property,0.011217,0.015263,24,21
+job_skilled,0.011138,0.0,25,44
+employment_1<=X<4,0.01108,0.0,26,44
+purpose_furniture/equipment,0.011043,0.0,27,44
+age_bracket_25_to_35,0.011041,0.00356,28,40
+purpose_radio/tv,0.010862,0.043992,29,3
+savings_status_no known savings,0.010668,0.016075,30,19
+property_magnitude_car,0.010641,0.022061,31,11
+credit_history_existing paid,0.010606,0.0,32,44
+property_magnitude_life insurance,0.010487,0.0,33,44
+own_telephone_yes,0.010363,0.0103,34,30
+age_bracket_under_25,0.010056,0.032595,35,4
+num_dependents,0.009759,0.0,36,44
+purpose_education,0.009018,0.005285,37,38
+credit_history_no credits/all paid,0.008974,0.0,38,44
+own_telephone_none,0.008913,0.015896,39,20
+employment_>=7,0.008873,0.007149,40,36
+job_unskilled resident,0.008656,0.007755,41,34
+housing_rent,0.008627,0.0,42,44
+job_high qualif/self emp/mgmt,0.008431,0.010604,43,29
+age_bracket_36_to_50,0.007978,0.0,44,44
+employment_4<=X<7,0.007963,0.003672,45,39
+credit_history_all paid,0.007913,0.013799,46,22
+credit_history_delayed previously,0.007423,0.023933,47,9
+savings_status_100<=X<500,0.006851,0.0,48,44
+other_parties_none,0.006822,0.0,49,44
+housing_for free,0.006787,0.0,50,44
+purpose_used car,0.006248,0.000538,51,43
+checking_status_>=200,0.006135,0.0,52,44
+other_parties_guarantor,0.00611,0.01007,53,31
+employment_unemployed,0.006042,0.0,54,44
+personal_status_male mar/wid,0.005906,0.0,55,44
+other_parties_co applicant,0.00588,0.0,56,44
+purpose_business,0.005794,0.0,57,44
+personal_status_male div/sep,0.005674,0.0,58,44
+other_payment_plans_stores,0.005134,0.0,59,44
+age_bracket_over_50,0.004386,0.0179,60,14
+savings_status_500<=X<1000,0.003796,0.011321,61,27
+purpose_repairs,0.003764,0.0,62,44
+savings_status_>=1000,0.003713,0.02372,63,10
+foreign_worker_no,0.002392,0.007487,64,35
+foreign_worker_yes,0.002272,0.010897,65,28
+job_unemp/unskilled non res,0.001724,0.028534,66,6
+purpose_domestic appliance,0.001046,0.008747,67,32
+purpose_other,0.000814,0.0,68,44
+purpose_retraining,0.000446,0.0,69,44

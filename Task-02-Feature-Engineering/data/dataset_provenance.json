@@ -1,0 +1,14 @@
+{
+  "dataset_name": "Statlog (German Credit Data)",
+  "openml_id": 31,
+  "source_mode": "openml_credit_g",
+  "fetch_error": null,
+  "n_rows": 1000,
+  "n_columns": 21,
+  "target_column": "default_risk",
+  "native_missing_cells": 0,
+  "simulated_mcar_missingness_applied": true,
+  "missingness_rate_configured": 0.04,
+  "total_missing_cells": 401,
+  "cache_path": "data/credit_default_raw.csv"
+}

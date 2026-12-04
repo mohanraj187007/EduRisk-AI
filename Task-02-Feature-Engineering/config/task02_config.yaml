@@ -1,0 +1,30 @@
+# ==============================================================================
+# EduRisk-AI | Task 02: Feature Engineering & Preprocessing Pipeline Config
+# ==============================================================================
+
+project:
+  name: "edurisk-ai-task02-feature-engineering"
+  version: "1.0.0"
+  random_seed: 42
+
+dataset:
+  name: "Statlog (German Credit Data)"
+  openml_id: 31
+  target_column: "default_risk"
+  positive_label: "bad"
+  raw_cache_path: "data/credit_default_raw.csv"
+  provenance_cache_path: "data/dataset_provenance.json"
+  inject_realistic_missingness: true
+  missingness_rate: 0.04
+  test_size: 0.20
+
+preprocessing:
+  numeric_imputer_strategy: "median"
+  categorical_imputer_strategy: "most_frequent"
+  onehot_handle_unknown: "ignore"
+
+paths:
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  pipeline_filename: "preprocessing_pipeline.joblib"
+  model_pipeline_filename: "full_model_pipeline.joblib"

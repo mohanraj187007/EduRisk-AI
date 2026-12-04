@@ -8,6 +8,7 @@ and governance engines without fake predictions or hardcoded metrics.
 import json
 import os
 import re
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import joblib
@@ -16,6 +17,12 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+
+import src
+
+_TASK02_SRC = Path(__file__).resolve().parent / "Task-02-Feature-Engineering" / "src"
+if _TASK02_SRC.exists() and str(_TASK02_SRC) not in src.__path__:
+    src.__path__.append(str(_TASK02_SRC))
 
 from src.baseline import RuleBasedBaseline
 from src.data_validation import DataValidator, load_config
@@ -388,6 +395,24 @@ def render_confusion_matrix_figure(cm_dict: Dict[str, int], title: str) -> go.Fi
 
 
 def main() -> None:
+    with st.sidebar:
+        st.subheader("EduRisk-AI Tasks")
+        active_task = st.radio(
+            "Select Module",
+            options=[
+                "Task 01: Problem Framing & Risk Triage",
+                "Task 02: Feature Engineering & Preprocessing",
+            ],
+            index=0,
+            label_visibility="collapsed",
+        )
+
+    if active_task == "Task 02: Feature Engineering & Preprocessing":
+        from src.dashboard_page import render_task02_page
+
+        render_task02_page()
+        return
+
     config = get_config()
     artifacts = get_predictor_artifacts()
     eval_summary = get_evaluation_summary()
@@ -413,6 +438,7 @@ def main() -> None:
 
     # Sidebar Governance & Controls
     with st.sidebar:
+        st.divider()
         st.header("Governance & Controls")
         ml_config_enabled = bool(gov.get("ml_enabled", True))
         simulate_breaker = st.toggle(
