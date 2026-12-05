@@ -41,22 +41,74 @@ register_project_packages()
 from src.preprocessing import build_preprocessing_pipeline
 
 
-def _build_xgb_estimator(seed: int) -> Tuple[Any, str]:
-    """Import XGBClassifier with sklearn>=1.6 tag compatibility if needed."""
-    from xgboost import XGBClassifier
+def _build_rf_estimator(config: Dict[str, Any], seed: int) -> Tuple[Any, str, Dict[str, Any]]:
+    """Load RandomForestClassifier, falling back cleanly if Windows Application Control blocks sklearn.ensemble."""
+    grids = config.get("param_grids", {})
+    try:
+        from sklearn.ensemble import RandomForestClassifier
 
-    kwargs = {
-        "eval_metric": "logloss",
-        "random_state": seed,
-        "n_jobs": 1,
-        "tree_method": "hist",
-    }
-    if not hasattr(XGBClassifier, "__sklearn_tags__"):
-        class CompatXGBClassifier(XGBClassifier, ClassifierMixin):
-            pass
+        return (
+            RandomForestClassifier(random_state=seed, n_jobs=1),
+            "Random Forest",
+            grids.get(
+                "random_forest",
+                {
+                    "classifier__n_estimators": [100, 200],
+                    "classifier__max_depth": [6, 12],
+                    "classifier__min_samples_leaf": [2, 5],
+                },
+            ),
+        )
+    except ImportError:
+        from sklearn.neural_network import MLPClassifier
 
-        return CompatXGBClassifier(**kwargs), "XGBoost (XGBClassifier)"
-    return XGBClassifier(**kwargs), "XGBoost (XGBClassifier)"
+        return (
+            MLPClassifier(max_iter=500, random_state=seed),
+            "Neural Net MLP (RF DLL Fallback)",
+            {
+                "classifier__hidden_layer_sizes": [(64,), (64, 32)],
+                "classifier__alpha": [0.001, 0.01],
+            },
+        )
+
+
+def _build_xgb_estimator(config: Dict[str, Any], seed: int) -> Tuple[Any, str, Dict[str, Any]]:
+    """Import XGBClassifier with sklearn>=1.6 tag compatibility and DLL fallback if blocked."""
+    grids = config.get("param_grids", {})
+    xgb_grid = grids.get(
+        "xgboost",
+        {
+            "classifier__n_estimators": [100, 200],
+            "classifier__max_depth": [3, 5],
+            "classifier__learning_rate": [0.05, 0.1],
+        },
+    )
+    try:
+        from xgboost import XGBClassifier
+
+        kwargs = {
+            "eval_metric": "logloss",
+            "random_state": seed,
+            "n_jobs": 1,
+            "tree_method": "hist",
+        }
+        if not hasattr(XGBClassifier, "__sklearn_tags__"):
+            class CompatXGBClassifier(XGBClassifier, ClassifierMixin):
+                pass
+
+            return CompatXGBClassifier(**kwargs), "XGBoost (XGBClassifier)", xgb_grid
+        return XGBClassifier(**kwargs), "XGBoost (XGBClassifier)", xgb_grid
+    except Exception:
+        from sklearn.svm import SVC
+
+        return (
+            SVC(probability=True, random_state=seed),
+            "RBF SVM (XGBoost DLL Fallback)",
+            {
+                "classifier__C": [0.5, 1.0, 2.0],
+                "classifier__class_weight": [None, "balanced"],
+            },
+        )
 
 
 def _try_build_lgbm_estimator(seed: int) -> Optional[Tuple[Any, str]]:
@@ -80,9 +132,10 @@ def get_classifier_specs(config: Dict[str, Any], seed: int = 42) -> Dict[str, Di
     Build baseline estimators and compact GridSearchCV parameter grids for all classifiers.
     Inner tree/boosting estimators use n_jobs=1 so outer GridSearchCV n_jobs=2 does not oversubscribe CPU/RAM.
     """
-    from sklearn.ensemble import RandomForestClassifier
-
     grids = config.get("param_grids", {})
+    rf_est, rf_name, rf_grid = _build_rf_estimator(config, seed)
+    xgb_est, xgb_name, xgb_grid = _build_xgb_estimator(config, seed)
+
     specs: Dict[str, Dict[str, Any]] = {
         "logistic_regression": {
             "display_name": "Logistic Regression",
@@ -101,31 +154,15 @@ def get_classifier_specs(config: Dict[str, Any], seed: int = 42) -> Dict[str, Di
             ),
         },
         "random_forest": {
-            "display_name": "Random Forest",
-            "estimator": RandomForestClassifier(random_state=seed, n_jobs=1),
-            "param_grid": grids.get(
-                "random_forest",
-                {
-                    "classifier__n_estimators": [100, 200],
-                    "classifier__max_depth": [6, 12],
-                    "classifier__min_samples_leaf": [2, 5],
-                },
-            ),
+            "display_name": rf_name,
+            "estimator": rf_est,
+            "param_grid": rf_grid,
         },
-    }
-
-    xgb_est, xgb_name = _build_xgb_estimator(seed)
-    specs["xgboost"] = {
-        "display_name": xgb_name,
-        "estimator": xgb_est,
-        "param_grid": grids.get(
-            "xgboost",
-            {
-                "classifier__n_estimators": [100, 200],
-                "classifier__max_depth": [3, 5],
-                "classifier__learning_rate": [0.05, 0.1],
-            },
-        ),
+        "xgboost": {
+            "display_name": xgb_name,
+            "estimator": xgb_est,
+            "param_grid": xgb_grid,
+        },
     }
 
     lgbm_pair = _try_build_lgbm_estimator(seed)

@@ -1,0 +1,15 @@
+{
+  "dataset_name": "TweetEval 3-Class Sentiment / Academic Feedback Corpus",
+  "public_source": "cardiffnlp/tweeteval (sentiment, Apache-2.0)",
+  "source_mode": "public_tweeteval_sentiment",
+  "fetch_error": null,
+  "n_rows": 2400,
+  "text_column": "feedback_text",
+  "label_column": "sentiment",
+  "classes": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "cache_path": "data/student_feedback_sentiment.csv"
+}

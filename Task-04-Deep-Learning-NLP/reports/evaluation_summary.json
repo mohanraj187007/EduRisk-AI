@@ -1,0 +1,546 @@
+{
+  "project": {
+    "name": "edurisk-ai-task04-nlp-sentiment",
+    "version": "1.0.0",
+    "random_seed": 42
+  },
+  "provenance": {
+    "dataset_name": "TweetEval 3-Class Sentiment / Academic Feedback Corpus",
+    "public_source": "cardiffnlp/tweeteval (sentiment, Apache-2.0)",
+    "source_mode": "public_tweeteval_sentiment",
+    "fetch_error": null,
+    "n_rows": 2400,
+    "text_column": "feedback_text",
+    "label_column": "sentiment",
+    "classes": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "cache_path": "data/student_feedback_sentiment.csv"
+  },
+  "splits": {
+    "train_rows": 1680,
+    "val_rows": 360,
+    "test_rows": 360
+  },
+  "eda": {
+    "n_rows": 2400,
+    "unique_classes": 3,
+    "class_distribution": [
+      {
+        "sentiment": "Negative",
+        "count": 800,
+        "percentage": 33.33
+      },
+      {
+        "sentiment": "Neutral",
+        "count": 800,
+        "percentage": 33.33
+      },
+      {
+        "sentiment": "Positive",
+        "count": 800,
+        "percentage": 33.33
+      }
+    ],
+    "char_length_stats": {
+      "mean": 107.96,
+      "median": 113.0,
+      "min": 33,
+      "max": 165
+    },
+    "token_count_stats": {
+      "mean": 13.58,
+      "median": 14.0,
+      "min": 3,
+      "max": 33
+    },
+    "unique_vocabulary_tokens": 8112,
+    "top_tokens_overall": [
+      {
+        "token": "u",
+        "count": 577
+      },
+      {
+        "token": "may",
+        "count": 398
+      },
+      {
+        "token": "tomorrow",
+        "count": 382
+      },
+      {
+        "token": "th",
+        "count": 272
+      },
+      {
+        "token": "c",
+        "count": 269
+      },
+      {
+        "token": "but",
+        "count": 226
+      },
+      {
+        "token": "just",
+        "count": 200
+      },
+      {
+        "token": "day",
+        "count": 197
+      },
+      {
+        "token": "not",
+        "count": 194
+      },
+      {
+        "token": "so",
+        "count": 180
+      },
+      {
+        "token": "st",
+        "count": 167
+      },
+      {
+        "token": "all",
+        "count": 159
+      },
+      {
+        "token": "out",
+        "count": 159
+      },
+      {
+        "token": "if",
+        "count": 152
+      },
+      {
+        "token": "going",
+        "count": 152
+      }
+    ],
+    "top_tokens_by_class": {
+      "Negative": [
+        {
+          "token": "u",
+          "count": 225
+        },
+        {
+          "token": "may",
+          "count": 166
+        },
+        {
+          "token": "tomorrow",
+          "count": 112
+        },
+        {
+          "token": "not",
+          "count": 109
+        },
+        {
+          "token": "but",
+          "count": 96
+        },
+        {
+          "token": "c",
+          "count": 96
+        },
+        {
+          "token": "just",
+          "count": 85
+        },
+        {
+          "token": "th",
+          "count": 81
+        },
+        {
+          "token": "so",
+          "count": 66
+        },
+        {
+          "token": "like",
+          "count": 65
+        }
+      ],
+      "Neutral": [
+        {
+          "token": "u",
+          "count": 205
+        },
+        {
+          "token": "may",
+          "count": 127
+        },
+        {
+          "token": "tomorrow",
+          "count": 111
+        },
+        {
+          "token": "c",
+          "count": 101
+        },
+        {
+          "token": "th",
+          "count": 90
+        },
+        {
+          "token": "but",
+          "count": 65
+        },
+        {
+          "token": "just",
+          "count": 60
+        },
+        {
+          "token": "st",
+          "count": 56
+        },
+        {
+          "token": "if",
+          "count": 55
+        },
+        {
+          "token": "saturday",
+          "count": 52
+        }
+      ],
+      "Positive": [
+        {
+          "token": "tomorrow",
+          "count": 159
+        },
+        {
+          "token": "u",
+          "count": 147
+        },
+        {
+          "token": "may",
+          "count": 105
+        },
+        {
+          "token": "day",
+          "count": 104
+        },
+        {
+          "token": "th",
+          "count": 101
+        },
+        {
+          "token": "c",
+          "count": 72
+        },
+        {
+          "token": "so",
+          "count": 71
+        },
+        {
+          "token": "but",
+          "count": 65
+        },
+        {
+          "token": "see",
+          "count": 65
+        },
+        {
+          "token": "just",
+          "count": 55
+        }
+      ]
+    }
+  },
+  "model_config": {
+    "architecture": "FeedbackSentimentMLP",
+    "input_dim": 3000,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout_rates": [
+      0.3,
+      0.2
+    ],
+    "use_batch_norm": true,
+    "num_classes": 3,
+    "class_names": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "device": "cpu",
+    "vocabulary_size": 3000,
+    "best_epoch": 3,
+    "best_val_loss": 1.01545
+  },
+  "training": {
+    "best_epoch": 3,
+    "best_val_loss": 1.01545,
+    "epochs_executed": 8,
+    "max_epochs": 30,
+    "early_stopped": true,
+    "patience": 5,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.08832,
+        "val_loss": 1.10658,
+        "train_accuracy": 0.4107,
+        "val_accuracy": 0.3333
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.69712,
+        "val_loss": 1.07333,
+        "train_accuracy": 0.7899,
+        "val_accuracy": 0.3444
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.40866,
+        "val_loss": 1.01545,
+        "train_accuracy": 0.9208,
+        "val_accuracy": 0.4972
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.20432,
+        "val_loss": 1.14195,
+        "train_accuracy": 0.978,
+        "val_accuracy": 0.4917
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.10746,
+        "val_loss": 1.23953,
+        "train_accuracy": 0.9923,
+        "val_accuracy": 0.4944
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.07472,
+        "val_loss": 1.34141,
+        "train_accuracy": 0.9935,
+        "val_accuracy": 0.475
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.04759,
+        "val_loss": 1.3924,
+        "train_accuracy": 0.9964,
+        "val_accuracy": 0.475
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.03233,
+        "val_loss": 1.44697,
+        "train_accuracy": 0.9994,
+        "val_accuracy": 0.4806
+      }
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.5083,
+    "precision_macro": 0.5252,
+    "recall_macro": 0.5083,
+    "f1_macro": 0.5072,
+    "precision_weighted": 0.5252,
+    "recall_weighted": 0.5083,
+    "f1_weighted": 0.5072,
+    "confusion_matrix": [
+      [
+        69,
+        39,
+        12
+      ],
+      [
+        35,
+        66,
+        19
+      ],
+      [
+        26,
+        46,
+        48
+      ]
+    ],
+    "class_names": [
+      "Negative",
+      "Neutral",
+      "Positive"
+    ],
+    "classification_report": {
+      "Negative": {
+        "precision": 0.5307692307692308,
+        "recall": 0.575,
+        "f1-score": 0.552,
+        "support": 120.0
+      },
+      "Neutral": {
+        "precision": 0.4370860927152318,
+        "recall": 0.55,
+        "f1-score": 0.4870848708487085,
+        "support": 120.0
+      },
+      "Positive": {
+        "precision": 0.6075949367088608,
+        "recall": 0.4,
+        "f1-score": 0.4824120603015075,
+        "support": 120.0
+      },
+      "accuracy": 0.5083333333333333,
+      "macro avg": {
+        "precision": 0.5251500867311077,
+        "recall": 0.5083333333333333,
+        "f1-score": 0.5071656437167387,
+        "support": 360.0
+      },
+      "weighted avg": {
+        "precision": 0.5251500867311079,
+        "recall": 0.5083333333333333,
+        "f1-score": 0.5071656437167387,
+        "support": 360.0
+      }
+    }
+  },
+  "sample_inference": [
+    {
+      "raw_text": "The calculus midterm review workshop was super clear, helpful, and boosted my confidence!",
+      "cleaned_text": "the calculus midterm review workshop was super clear helpful and boosted my confidence",
+      "token_count": 13,
+      "matched_tfidf_tokens": [
+        "and",
+        "my",
+        "super",
+        "the",
+        "was"
+      ],
+      "predicted_sentiment": "Positive",
+      "confidence": 0.7218,
+      "probabilities": {
+        "Negative": 0.1668,
+        "Neutral": 0.1114,
+        "Positive": 0.7218
+      }
+    },
+    {
+      "raw_text": "Thank you to my advisor and peer tutor\u2014this support group really helped me improve!",
+      "cleaned_text": "thank you to my advisor and peer tutor this support group really helped me improve",
+      "token_count": 15,
+      "matched_tfidf_tokens": [
+        "and",
+        "group",
+        "me",
+        "my",
+        "really",
+        "support",
+        "thank",
+        "this",
+        "to",
+        "you"
+      ],
+      "predicted_sentiment": "Positive",
+      "confidence": 0.5694,
+      "probabilities": {
+        "Negative": 0.1914,
+        "Neutral": 0.2393,
+        "Positive": 0.5694
+      }
+    },
+    {
+      "raw_text": "The weekly lab submission window closes at 5 PM on Friday as listed in the syllabus.",
+      "cleaned_text": "the weekly lab submission window closes at pm on friday as listed in the syllabus",
+      "token_count": 15,
+      "matched_tfidf_tokens": [
+        "as",
+        "at",
+        "friday",
+        "in",
+        "on",
+        "pm",
+        "the"
+      ],
+      "predicted_sentiment": "Neutral",
+      "confidence": 0.7671,
+      "probabilities": {
+        "Negative": 0.1104,
+        "Neutral": 0.7671,
+        "Positive": 0.1225
+      }
+    },
+    {
+      "raw_text": "Attended the Tuesday office hours and downloaded the standard course schedule PDF.",
+      "cleaned_text": "attended the tuesday office hours and downloaded the standard course schedule pdf",
+      "token_count": 12,
+      "matched_tfidf_tokens": [
+        "and",
+        "course",
+        "hours",
+        "office",
+        "the",
+        "tuesday"
+      ],
+      "predicted_sentiment": "Neutral",
+      "confidence": 0.4068,
+      "probabilities": {
+        "Negative": 0.2273,
+        "Neutral": 0.4068,
+        "Positive": 0.3659
+      }
+    },
+    {
+      "raw_text": "The assignment instructions were confusing, frustrating, and impossible to follow.",
+      "cleaned_text": "the assignment instructions were confusing frustrating and impossible to follow",
+      "token_count": 10,
+      "matched_tfidf_tokens": [
+        "and",
+        "follow",
+        "the",
+        "to",
+        "were"
+      ],
+      "predicted_sentiment": "Neutral",
+      "confidence": 0.6666,
+      "probabilities": {
+        "Negative": 0.1695,
+        "Neutral": 0.6666,
+        "Positive": 0.164
+      }
+    },
+    {
+      "raw_text": "Very disappointed with the rushed lecture explanations; I feel completely lost before finals.",
+      "cleaned_text": "very disappointed with the rushed lecture explanations i feel completely lost before finals",
+      "token_count": 13,
+      "matched_tfidf_tokens": [
+        "before",
+        "disappointed",
+        "feel",
+        "i",
+        "lost",
+        "the",
+        "very",
+        "with"
+      ],
+      "predicted_sentiment": "Negative",
+      "confidence": 0.7022,
+      "probabilities": {
+        "Negative": 0.7022,
+        "Neutral": 0.1893,
+        "Positive": 0.1085
+      }
+    }
+  ],
+  "artifacts": {
+    "model_weights_pt": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\artifacts\\sentiment_mlp.pt",
+    "tfidf_vectorizer_joblib": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\artifacts\\tfidf_vectorizer.joblib",
+    "label_encoder_joblib": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\artifacts\\label_encoder.joblib",
+    "model_config_json": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\artifacts\\model_config.json"
+  },
+  "charts": {
+    "class_distribution": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\reports\\class_distribution.png",
+    "training_curves": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\reports\\training_curves.png",
+    "confusion_matrix": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\reports\\confusion_matrix.png"
+  },
+  "reports": {
+    "training_history_csv": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\reports\\training_history.csv",
+    "classification_report_csv": "C:\\Users\\mohan\\Downloads\\AI ML Intern\\Task-04-Deep-Learning-NLP\\reports\\classification_report.csv"
+  }
+}

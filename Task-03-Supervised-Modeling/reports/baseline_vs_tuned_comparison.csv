@@ -1,0 +1,9 @@
+model_key,display_name,stage,cv_accuracy,cv_precision,cv_recall,cv_f1_score,cv_roc_auc,cv_weighted_cost,cv_fn,cv_fp
+logistic_regression,Logistic Regression,Baseline (Default),0.7225,0.55,0.4125,0.4714,0.761,786.0,141,81
+logistic_regression,Logistic Regression,Tuned (GridSearchCV),0.705,0.506,0.7042,0.5889,0.7773,520.0,71,165
+decision_tree,Decision Tree,Baseline (Default),0.6887,0.4826,0.5208,0.501,0.6408,709.0,115,134
+decision_tree,Decision Tree,Tuned (GridSearchCV),0.7025,0.5053,0.4,0.4465,0.7164,814.0,144,94
+random_forest,Random Forest,Baseline (Default),0.7588,0.6715,0.3833,0.4881,0.7805,785.0,148,45
+random_forest,Random Forest,Tuned (GridSearchCV),0.7575,0.7447,0.2917,0.4192,0.7954,874.0,170,24
+xgboost,XGBoost (XGBClassifier),Baseline (Default),0.7475,0.6044,0.4583,0.5213,0.769,722.0,130,72
+xgboost,XGBoost (XGBClassifier),Tuned (GridSearchCV),0.7388,0.5896,0.425,0.4939,0.7707,761.0,138,71

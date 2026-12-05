@@ -101,7 +101,7 @@ def _save_task04_charts(
         cm,
         annot=True,
         fmt="d",
-        cmap="Teal",
+        cmap="YlGnBu",
         xticklabels=class_names,
         yticklabels=class_names,
         ax=ax,

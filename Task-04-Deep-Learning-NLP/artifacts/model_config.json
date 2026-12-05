@@ -1,0 +1,22 @@
+{
+  "architecture": "FeedbackSentimentMLP",
+  "input_dim": 3000,
+  "hidden_dims": [
+    128,
+    64
+  ],
+  "dropout_rates": [
+    0.3,
+    0.2
+  ],
+  "use_batch_norm": true,
+  "num_classes": 3,
+  "class_names": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "device": "cpu",
+  "best_epoch": 3,
+  "best_val_loss": 1.01545
+}

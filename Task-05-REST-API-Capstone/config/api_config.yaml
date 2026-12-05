@@ -1,0 +1,21 @@
+# ==============================================================================
+# EduRisk-AI | Task 05: Real-Time ML Inference REST API Configuration
+# ==============================================================================
+
+service:
+  name: "EduRisk-AI Credit & Risk Inference API"
+  version: "1.0.0"
+  model_version: "task03-champion-v1.0.0"
+  host: "127.0.0.1"
+  port: 8000
+  log_level: "INFO"
+
+model_artifacts:
+  champion_pipeline_path: "../Task-03-Supervised-Modeling/artifacts/champion_model_pipeline.joblib"
+  modeling_summary_path: "../Task-03-Supervised-Modeling/reports/modeling_summary.json"
+
+governance:
+  human_review_lower_threshold: 0.40
+  human_review_upper_threshold: 0.60
+  max_missing_optional_features: 5
+  max_batch_size: 500

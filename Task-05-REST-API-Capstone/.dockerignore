@@ -1,0 +1,36 @@
+# Virtual environments & local Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Git & IDE metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Heavy dev/training datasets, notebooks, and unrelated task outputs
+**/notebooks/
+**/tests/
+**/data/*.csv
+scratch/
+docs/
+**/reports/*.png
+**/reports/*.joblib
+**/reports/*.csv
+**/reports/*.md
+Task-01*/
+Task-04-Deep-Learning-NLP/
+*.png
+*.log

@@ -39,7 +39,7 @@ def clean_text(text: Any, allow_empty_output: bool = False) -> str:
     if not stripped:
         raise ValueError("Input feedback text cannot be empty or whitespace-only.")
 
-    cleaned = html.unescape(stripped).lower()
+    cleaned = html.unescape(stripped).lower().replace("&", " and ")
     cleaned = _URL_RE.sub(" ", cleaned)
     cleaned = _MENTION_RE.sub(" ", cleaned)
     cleaned = cleaned.replace("#", " ")

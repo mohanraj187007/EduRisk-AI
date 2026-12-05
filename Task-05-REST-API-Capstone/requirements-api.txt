@@ -1,0 +1,12 @@
+# Lean pinned runtime dependencies for Task 05 REST API Docker image
+fastapi==0.141.1
+uvicorn==0.52.4
+pydantic==2.13.5
+numpy==1.26.4
+pandas==3.0.3
+scikit-learn==1.9.0
+xgboost==2.1.4
+lightgbm==4.6.0
+joblib==1.5.3
+PyYAML==6.0.3
+httpx==0.28.1

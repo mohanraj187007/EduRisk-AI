@@ -96,6 +96,14 @@ ml-responsible-ai/
 │   ├── tests/                          <- Preprocessing, inference/serialization, and invalid input tests
 │   ├── artifacts/                      <- Saved sentiment_mlp.pt, tfidf_vectorizer.joblib, label_encoder.joblib, model_config.json
 │   └── reports/                        <- Training curves, confusion matrix, classification report CSV & JSON summary
+├── Task-05-REST-API-Capstone/          <- Task 05: FastAPI Inference Microservice, Docker & Capstone Report
+│   ├── config/api_config.yaml          <- Service settings, artifact paths, and [0.40, 0.60] human-review band
+│   ├── docs/CAPSTONE_REPORT.md         <- Full 5-Task EduRisk-AI Capstone Completion Report
+│   ├── src/                            <- api_config, schemas, model_registry, api, task05_dashboard
+│   ├── tests/                          <- FastAPI TestClient endpoint, validation, and 503 tests
+│   ├── Dockerfile & .dockerignore      <- Lean non-root container with /health check
+│   ├── docker-compose.yml              <- Container service definition (port 8000, 1 GB cap)
+│   └── requirements-api.txt            <- Pinned runtime dependencies for FastAPI container
 └── reports/
     ├── .gitkeep                        <- Git retention placeholder
     ├── model_pipeline.joblib           <- Serialized scikit-learn model artifact
@@ -350,6 +358,41 @@ cd ..
 
 # 5. Launch unified Streamlit Dashboard (Tasks 01–04)
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+```
+
+---
+
+## 14. Task 05: Real-Time ML Inference REST API & Capstone
+
+Task 05 lives in [Task-05-REST-API-Capstone/](Task-05-REST-API-Capstone/) and exposes Task 03's trained champion pipeline over HTTP via **FastAPI** (`GET /health`, `GET /model/info`, `POST /predict`, `POST /predict/batch`, Swagger UI `/docs`), integrated with [app.py](app.py) and packaged with a non-root `Dockerfile` and `docker-compose.yml`.
+
+### Internship Completion Summary (Tasks 01–05)
+
+| Task | Scope | Evidence & Key Output |
+| :--- | :--- | :--- |
+| **Task 01** | ML Problem Framing, Responsible Data Card, Non-ML Baseline, Safety Abstention, HITL & Circuit Breaker | `21` pytest tests passed; LogReg Test Acc `0.8688`, ROC-AUC `0.9111` ([evaluation_summary.json](reports/evaluation_summary.json)) |
+| **Task 02** | Feature Engineering (`DomainFeatureEngineer`) & Leak-Free `ColumnTransformer` | `9` pytest tests passed; OpenML `credit-g` `20 -> 69` features, `0` nulls, LogReg ROC-AUC `0.8085` ([preprocessing_summary.json](Task-02-Feature-Engineering/reports/preprocessing_summary.json)) |
+| **Task 03** | 5-Fold `StratifiedKFold` `GridSearchCV` (LogReg, Decision Tree, Random Forest, XGBoost) & Cost-Sensitive Champion | Executed & verified; Champion `Logistic Regression` (`C=0.05, class_weight='balanced'`), Test Recall `0.8167`, ROC-AUC `0.8046`, Cost `97.0` ([modeling_summary.json](Task-03-Supervised-Modeling/reports/modeling_summary.json)) |
+| **Task 04** | Deep Learning / NLP AI Student Feedback Sentiment Analyzer (TF-IDF + CPU PyTorch MLP `128->64->3` + Early Stopping) | Executed & verified on TweetEval `2,400` rows (`1680/360/360`); Best Epoch `3/8`, Test Acc `0.5083`, F1(W) `0.5072` ([evaluation_summary.json](Task-04-Deep-Learning-NLP/reports/evaluation_summary.json)) |
+| **Task 05** | FastAPI Microservice, Pydantic v2 Validation, Streamlit API Client, Docker & Capstone Report | Native API & pytest verified; Docker runtime verification pending Docker install ([CAPSTONE_REPORT.md](Task-05-REST-API-Capstone/docs/CAPSTONE_REPORT.md)) |
+
+### Running Task 05 & Full Capstone Verification (`.venv` PowerShell)
+
+```powershell
+# 1. Run Task 05 unit & integration tests
+.\.venv\Scripts\python.exe -m pytest -v Task-05-REST-API-Capstone\tests
+
+# 2. Launch FastAPI microservice on port 8000 (after Task 03 champion artifact is generated)
+cd Task-05-REST-API-Capstone
+..\.venv\Scripts\python.exe -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+
+# 3. In a second terminal, launch the unified Streamlit Dashboard (Tasks 01–05) on port 8501
+cd "c:\Users\mohan\Downloads\AI ML Intern"
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+
+# 4. Optional Docker Build & Run (from repo root)
+docker build -f Task-05-REST-API-Capstone/Dockerfile -t edurisk-ai-api:1.0.0 .
+docker run -d --name edurisk-api -p 8000:8000 --memory=1g edurisk-ai-api:1.0.0
 ```
 #   E d u R i s k - A I 
  
