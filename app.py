@@ -21,8 +21,10 @@ import streamlit as st
 import src
 
 _TASK02_SRC = Path(__file__).resolve().parent / "Task-02-Feature-Engineering" / "src"
-if _TASK02_SRC.exists() and str(_TASK02_SRC) not in src.__path__:
-    src.__path__.append(str(_TASK02_SRC))
+_TASK03_SRC = Path(__file__).resolve().parent / "Task-03-Supervised-Modeling" / "src"
+for _extra_src in (_TASK02_SRC, _TASK03_SRC):
+    if _extra_src.exists() and str(_extra_src) not in src.__path__:
+        src.__path__.append(str(_extra_src))
 
 from src.baseline import RuleBasedBaseline
 from src.data_validation import DataValidator, load_config
@@ -402,6 +404,7 @@ def main() -> None:
             options=[
                 "Task 01: Problem Framing & Risk Triage",
                 "Task 02: Feature Engineering & Preprocessing",
+                "Task 03: Supervised Modeling & Tuning",
             ],
             index=0,
             label_visibility="collapsed",
@@ -411,6 +414,12 @@ def main() -> None:
         from src.dashboard_page import render_task02_page
 
         render_task02_page()
+        return
+
+    if active_task == "Task 03: Supervised Modeling & Tuning":
+        from src.task03_dashboard import render_task03_page
+
+        render_task03_page()
         return
 
     config = get_config()

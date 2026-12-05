@@ -80,6 +80,14 @@ ml-responsible-ai/
 │   ├── tests/                          <- Missing values, unseen categories, and data leakage tests
 │   ├── artifacts/                      <- Saved preprocessing_pipeline.joblib & full_model_pipeline.joblib
 │   └── reports/                        <- EDA/preprocessing JSONs, importance CSVs, and PNG charts
+├── Task-03-Supervised-Modeling/        <- Task 03: Supervised Classification & Hyperparameter Tuning
+│   ├── config/task03_config.yaml       <- 5-fold StratifiedKFold CV, compact param grids, n_jobs=2, cost weights
+│   ├── docs/champion_selection_policy.md <- Asymmetric FN/FP cost model & test-isolation protocol
+│   ├── notebooks/supervised_modeling_tuning.ipynb <- Executable Task 03 modeling & tuning notebook
+│   ├── src/                            <- config_loader, modeling, evaluation, run_modeling, task03_dashboard
+│   ├── tests/                          <- Model prediction, joblib serialization, and CV leakage tests
+│   ├── artifacts/                      <- Saved champion_model_pipeline.joblib & all_tuned_models.joblib
+│   └── reports/                        <- GridSearchCV tables, comparison CSVs, ROC/PR/CM PNGs, JSON summary
 └── reports/
     ├── .gitkeep                        <- Git retention placeholder
     ├── model_pipeline.joblib           <- Serialized scikit-learn model artifact
@@ -266,6 +274,40 @@ cd ..
 
 # 4. Launch unified Streamlit Dashboard (Task 01 + Task 02)
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
+```
+
+---
+
+## 12. Task 03: Supervised Classification Modeling & Hyperparameter Tuning
+
+Task 03 lives in [Task-03-Supervised-Modeling/](Task-03-Supervised-Modeling/) and reuses Task 02's dataset, 80/20 stratified split, and leak-free preprocessing pipeline inside 5-fold `StratifiedKFold` `GridSearchCV`.
+
+### Key Capabilities
+- **Four+ Classifiers Tuned & Compared (Baseline vs. Tuned):** Logistic Regression, Decision Tree, Random Forest, XGBoost (plus optional LightGBM when installed).
+- **Zero-Leakage CV Folding:** Preprocessing (`DomainFeatureEngineer` + `ColumnTransformer`) sits inside each model `Pipeline` so imputation, scaling, and encoding fit exclusively inside every CV training fold.
+- **Cost-Sensitive Champion Selection:** Selects the champion model strictly from 5-fold CV predictions using `Weighted Cost = 5.0 * FN + 1.0 * FP` (tie-broken by CV ROC-AUC), keeping the 20% test split untouched until final evaluation.
+- **Resource-Aware Tuning:** Compact parameter grids with `n_jobs=2` tailored for 16 GB RAM laptops.
+- **Artifacts & Interactive UI:** Saves `champion_model_pipeline.joblib` (preprocessing + tuned classifier) and adds **Task 03: Supervised Modeling & Tuning** to [app.py](app.py).
+
+### Running Task 03 (`.venv` PowerShell)
+
+```powershell
+# 1. Ensure Task 03 dependencies (including xgboost / optional lightgbm) are installed
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Run Task 03 modeling, 5-fold GridSearchCV, champion selection & test evaluation
+cd Task-03-Supervised-Modeling
+..\.venv\Scripts\python.exe -m src.run_modeling
+
+# 3. Execute Task 03 Jupyter Notebook in-place with outputs & charts
+..\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace notebooks/supervised_modeling_tuning.ipynb
+
+# 4. Run all Task 01 + Task 02 + Task 03 tests (from repo root)
+cd ..
+.\.venv\Scripts\python.exe -m pytest -v tests Task-02-Feature-Engineering\tests Task-03-Supervised-Modeling\tests
+
+# 5. Launch unified Streamlit Dashboard (Task 01 + Task 02 + Task 03)
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1
 ```
 #   E d u R i s k - A I 
  

@@ -1,0 +1,57 @@
+# ==============================================================================
+# EduRisk-AI | Task 03: Supervised Classification Modeling & Hyperparameter Tuning
+# ==============================================================================
+
+project:
+  name: "edurisk-ai-task03-supervised-modeling"
+  version: "1.0.0"
+  random_seed: 42
+
+data:
+  # Reuses Task 02 dataset and stratified 80/20 split
+  test_size: 0.20
+  target_column: "default_risk"
+
+cross_validation:
+  n_splits: 5
+  shuffle: true
+  primary_scoring: "roc_auc"
+  # Keep parallel jobs capped at 2 for 16 GB RAM / thermal efficiency
+  n_jobs: 2
+
+costs:
+  # Asymmetric operational error weights consistent with EduRisk-AI governance:
+  # False Negative (missing a high-risk default) costs 5x a False Positive (extra manual review)
+  cost_false_negative: 5.0
+  cost_false_positive: 1.0
+
+# Compact hyperparameter grids tailored for 16 GB RAM & 5-fold StratifiedKFold CV
+param_grids:
+  logistic_regression:
+    classifier__C: [0.05, 0.25, 1.0, 5.0]
+    classifier__class_weight: [null, "balanced"]
+
+  decision_tree:
+    classifier__max_depth: [3, 5, 8]
+    classifier__min_samples_leaf: [5, 10, 20]
+
+  random_forest:
+    classifier__n_estimators: [100, 200]
+    classifier__max_depth: [6, 12]
+    classifier__min_samples_leaf: [2, 5]
+
+  xgboost:
+    classifier__n_estimators: [100, 200]
+    classifier__max_depth: [3, 5]
+    classifier__learning_rate: [0.05, 0.1]
+
+  lightgbm:
+    classifier__n_estimators: [100, 200]
+    classifier__max_depth: [4, 6]
+    classifier__learning_rate: [0.05, 0.1]
+
+paths:
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  champion_filename: "champion_model_pipeline.joblib"
+  all_models_filename: "all_tuned_models.joblib"
