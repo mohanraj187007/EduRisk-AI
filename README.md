@@ -88,6 +88,14 @@ ml-responsible-ai/
 │   ├── tests/                          <- Model prediction, joblib serialization, and CV leakage tests
 │   ├── artifacts/                      <- Saved champion_model_pipeline.joblib & all_tuned_models.joblib
 │   └── reports/                        <- GridSearchCV tables, comparison CSVs, ROC/PR/CM PNGs, JSON summary
+├── Task-04-Deep-Learning-NLP/          <- Task 04: Deep Learning / NLP AI Student Feedback Sentiment Analyzer
+│   ├── config/task04_config.yaml       <- Stratified splits, TF-IDF config, MLP [128, 64] & early stopping
+│   ├── data/README.md                  <- TweetEval / Academic Feedback provenance & leakage protocol
+│   ├── notebooks/sentiment_nlp_classifier.ipynb <- Executable Task 04 PyTorch NLP notebook
+│   ├── src/                            <- nlp_config, nlp_data, nlp_preprocessing, nlp_model, nlp_train, nlp_predict, task04_dashboard
+│   ├── tests/                          <- Preprocessing, inference/serialization, and invalid input tests
+│   ├── artifacts/                      <- Saved sentiment_mlp.pt, tfidf_vectorizer.joblib, label_encoder.joblib, model_config.json
+│   └── reports/                        <- Training curves, confusion matrix, classification report CSV & JSON summary
 └── reports/
     ├── .gitkeep                        <- Git retention placeholder
     ├── model_pipeline.joblib           <- Serialized scikit-learn model artifact
@@ -308,6 +316,40 @@ cd ..
 
 # 5. Launch unified Streamlit Dashboard (Task 01 + Task 02 + Task 03)
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501 --server.address 127.0.0.1
+```
+
+---
+
+## 13. Task 04: Deep Learning / NLP Text Classifier (AI Student Feedback Sentiment Analyzer)
+
+Task 04 lives in [Task-04-Deep-Learning-NLP/](Task-04-Deep-Learning-NLP/) and builds a 3-class sentiment analyzer (`Negative`, `Neutral`, `Positive`) using leak-free TF-IDF features and a CPU-only PyTorch MLP.
+
+### Key Capabilities
+- **Stratified Train / Val / Test Split First:** Splits data (`70%` / `15%` / `15%`) before fitting `TfidfVectorizer` or `LabelEncoder` exclusively on the training partition.
+- **PyTorch MLP Architecture (`FeedbackSentimentMLP`):** `Input -> Linear(128) -> BatchNorm1d -> ReLU -> Dropout(0.30) -> Linear(64) -> BatchNorm1d -> ReLU -> Dropout(0.20) -> Linear(3)` trained on CPU with `Adam` and `CrossEntropyLoss`.
+- **Early Stopping (Max 30 Epochs):** Monitors validation loss (`patience=5`) and restores the best validation model weights automatically.
+- **Artifact Persistence & Streamlit Integration:** Saves `sentiment_mlp.pt`, `tfidf_vectorizer.joblib`, `label_encoder.joblib`, and `model_config.json`, and adds **Task 04: Deep Learning & NLP Sentiment** to [app.py](app.py).
+
+### Running Task 04 (`.venv` PowerShell — CPU-Only PyTorch)
+
+```powershell
+# 1. Check/install CPU-only PyTorch (skip CUDA packages) and remaining requirements
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Train Task 04 PyTorch NLP classifier, evaluate & save artifacts
+cd Task-04-Deep-Learning-NLP
+..\.venv\Scripts\python.exe -m src.nlp_train
+
+# 3. Execute Task 04 Jupyter Notebook in-place with outputs & charts
+..\.venv\Scripts\python.exe -m nbconvert --to notebook --execute --inplace notebooks/sentiment_nlp_classifier.ipynb
+
+# 4. Run all Task 01–04 tests (from repo root)
+cd ..
+.\.venv\Scripts\python.exe -m pytest -v tests Task-02-Feature-Engineering\tests Task-03-Supervised-Modeling\tests Task-04-Deep-Learning-NLP\tests
+
+# 5. Launch unified Streamlit Dashboard (Tasks 01–04)
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8501
 ```
 #   E d u R i s k - A I 
  

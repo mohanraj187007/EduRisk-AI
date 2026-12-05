@@ -1,0 +1,52 @@
+# ==============================================================================
+# EduRisk-AI | Task 04: Deep Learning / NLP Text Classifier Configuration
+# Module: AI Student Feedback Sentiment Analyzer
+# ==============================================================================
+
+project:
+  name: "edurisk-ai-task04-nlp-sentiment"
+  version: "1.0.0"
+  random_seed: 42
+
+dataset:
+  name: "TweetEval 3-Class Sentiment / Academic Feedback Corpus"
+  public_source: "cardiffnlp/tweeteval (sentiment, Apache-2.0)"
+  sample_size: 2400
+  text_column: "feedback_text"
+  label_column: "sentiment"
+  classes: ["Negative", "Neutral", "Positive"]
+  raw_cache_path: "data/student_feedback_sentiment.csv"
+  provenance_cache_path: "data/dataset_provenance.json"
+  # Stratified 70% train / 15% validation / 15% test split
+  test_size: 0.15
+  val_size_of_remaining: 0.17647  # 0.15 / 0.85 = 15% of total dataset
+
+nlp:
+  max_features: 3000
+  min_df: 2
+  ngram_range: [1, 2]
+  sublinear_tf: true
+
+model:
+  architecture: "FeedbackSentimentMLP"
+  hidden_dims: [128, 64]
+  dropout_rates: [0.30, 0.20]
+  use_batch_norm: true
+  num_classes: 3
+  device: "cpu"
+
+training:
+  batch_size: 64
+  max_epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  early_stopping_min_delta: 0.0001
+
+paths:
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  model_weights_filename: "sentiment_mlp.pt"
+  vectorizer_filename: "tfidf_vectorizer.joblib"
+  label_encoder_filename: "label_encoder.joblib"
+  model_config_filename: "model_config.json"

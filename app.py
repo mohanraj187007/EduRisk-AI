@@ -22,7 +22,8 @@ import src
 
 _TASK02_SRC = Path(__file__).resolve().parent / "Task-02-Feature-Engineering" / "src"
 _TASK03_SRC = Path(__file__).resolve().parent / "Task-03-Supervised-Modeling" / "src"
-for _extra_src in (_TASK02_SRC, _TASK03_SRC):
+_TASK04_SRC = Path(__file__).resolve().parent / "Task-04-Deep-Learning-NLP" / "src"
+for _extra_src in (_TASK02_SRC, _TASK03_SRC, _TASK04_SRC):
     if _extra_src.exists() and str(_extra_src) not in src.__path__:
         src.__path__.append(str(_extra_src))
 
@@ -405,6 +406,7 @@ def main() -> None:
                 "Task 01: Problem Framing & Risk Triage",
                 "Task 02: Feature Engineering & Preprocessing",
                 "Task 03: Supervised Modeling & Tuning",
+                "Task 04: Deep Learning & NLP Sentiment",
             ],
             index=0,
             label_visibility="collapsed",
@@ -420,6 +422,12 @@ def main() -> None:
         from src.task03_dashboard import render_task03_page
 
         render_task03_page()
+        return
+
+    if active_task == "Task 04: Deep Learning & NLP Sentiment":
+        from src.task04_dashboard import render_task04_page
+
+        render_task04_page()
         return
 
     config = get_config()
